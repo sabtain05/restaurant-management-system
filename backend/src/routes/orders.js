@@ -65,9 +65,14 @@ router.post('/', asyncHandler(async (req, res) => {
       subtotal += unitPrice * quantity;
       prepared.push({ menuItemId: menu.rows[0].id, name: menu.rows[0].name, quantity, unitPrice, notes: item.notes || null });
     }
-    const tax = Number(req.body.taxAmount || 0);
-    const discount = Number(req.body.discountAmount || 0);
-    if (tax < 0 || discount < 0 || discount > subtotal) throw Object.assign(new Error('Invalid tax or discount amount'), { status: 400 });
+   const tax = Number(req.body.taxAmount ?? 0);
+const discount = Number(req.body.discountAmount ?? 0);
+
+if (!Number.isFinite(tax) || !Number.isFinite(discount) || tax < 0 || discount < 0 || discount > subtotal) {
+  throw Object.assign(new Error('Invalid tax or discount amount'), { status: 400 });
+}
+
+const total = subtotal + tax - discount;
     const total = subtotal + tax - discount;
     const orderNumber = `ORD-${Date.now()}`;
 
