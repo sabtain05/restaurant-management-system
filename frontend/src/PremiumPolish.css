@@ -1,0 +1,85 @@
+/* Final responsive and accessibility polish for the RMS design system. */
+:root {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { min-width: 320px; overflow-x: hidden; }
+#root { min-height: 100vh; }
+img { max-width: 100%; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: .58; transform: none !important; }
+
+/* Keep dense data usable on narrow screens without crushing columns. */
+.module-table-wrap, .admin-table-wrap { max-width: 100%; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.module-table-wrap:focus-within { outline: 2px solid rgba(37, 99, 75, .18); outline-offset: 2px; }
+.module-table th, .module-table td { white-space: nowrap; }
+.module-table td:first-child { white-space: normal; }
+.module-page, .dashboard-content, .admin-main { min-width: 0; }
+.module-card, .dashboard-panel, .module-stat, .dashboard-stat-card { min-width: 0; }
+
+/* Clear keyboard focus and readable form controls. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(197, 149, 97, .55);
+  outline-offset: 3px;
+}
+input, select, textarea { max-width: 100%; }
+input::placeholder, textarea::placeholder { color: #98a39a; opacity: 1; }
+
+/* Make navigation and actions comfortable for touch. */
+.admin-nav-item, .admin-logout, .module-button,
+.customer-category-list button, .customer-add-button { min-height: 42px; }
+.admin-navigation { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+
+@media (max-width: 760px) {
+  .login-page { min-height: 100svh; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+  .login-container { width: 100%; }
+  .brand-section { min-height: auto; }
+  .brand-section h1 { overflow-wrap: anywhere; }
+  .form-content { max-width: 520px; }
+  .admin-layout { min-height: 100svh; }
+  .admin-sidebar { position: sticky; top: 0; z-index: 20; }
+  .admin-navigation { margin-inline: -2px; scroll-snap-type: x proximity; }
+  .admin-nav-item { scroll-snap-align: start; min-height: 42px; }
+  .admin-main { width: 100%; padding-left: 12px; padding-right: 12px; }
+  .admin-topbar { gap: 10px; }
+  .dashboard-content { overflow-wrap: anywhere; }
+  .module-heading { gap: 10px; }
+  .module-toolbar { width: 100%; }
+  .module-toolbar input, .module-toolbar select { min-width: 0; }
+  .module-form { width: 100%; }
+  .module-form > * { min-width: 0; }
+  .customer-food-grid { gap: 13px; }
+}
+
+@media (max-width: 420px) {
+  .login-page { padding: 0; }
+  .login-container { border-radius: 0; border-left: 0; border-right: 0; }
+  .brand-section { padding: 24px 20px 20px; }
+  .brand-section h1 { font-size: clamp(34px, 10vw, 42px); letter-spacing: -1.5px; }
+  .brand-description { padding: 20px 0 12px; }
+  .brand-description h2 { font-size: 20px; }
+  .form-section { padding: 27px 19px 32px; }
+  .form-content h2 { font-size: 27px; }
+  .portal-grid { gap: 9px; }
+  .portal-card { padding: 11px; }
+  .dashboard-stats, .module-stats { gap: 8px; }
+  .module-stat { padding: 11px; }
+  .module-stat strong { font-size: 21px; }
+  .admin-topbar h2 { font-size: 19px; }
+  .admin-user { gap: 7px; }
+  .customer-menu-hero { border-radius: 15px; }
+  .customer-menu-hero-copy { padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

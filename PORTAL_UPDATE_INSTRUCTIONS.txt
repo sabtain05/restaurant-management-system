@@ -1,0 +1,88 @@
+RESTAURANT MANAGEMENT SYSTEM - PORTAL COMPLETION UPDATE
+
+This update completes the Customer, HR and Finance portal interfaces and connects
+their operations to the existing Express/PostgreSQL backend.
+
+IMPORTANT:
+- Keep your existing backend/.env file. It is intentionally NOT included here.
+- Do not delete your existing project before making a backup.
+- node_modules folders are intentionally excluded. Keep your current installed
+  dependencies; if needed, run npm install in frontend and backend.
+
+INSTALLATION (Windows PowerShell)
+
+1. Close the running backend and frontend terminals (Ctrl+C).
+2. Back up your current Restaurant-Management-System folder.
+3. Extract this ZIP into the parent folder that contains your project.
+   Allow the files to merge and overwrite matching source files.
+4. Confirm your existing backend/.env file is still present.
+5. Run the database migration:
+
+   psql -U postgres -d restaurant_management_system -f "C:\Users\DELL\Documents\Restaurant-Management-System\backend\database\portal_completion_migration.sql"
+
+6. Start the backend in Terminal 1:
+
+   cd C:\Users\DELL\Documents\Restaurant-Management-System\backend
+   npm run dev
+
+7. Start the frontend in Terminal 2:
+
+   cd C:\Users\DELL\Documents\Restaurant-Management-System\frontend
+   npm run dev
+
+8. Open http://localhost:5173 and test each portal using its existing account.
+
+PORTAL FUNCTIONS
+
+CUSTOMER
+- Dashboard
+- Browse Menu
+- Shopping Cart
+- Place Order
+- Order Tracking
+- My Profile & Order History
+
+HR
+- Dashboard
+- Employee Records
+- Attendance Management
+- Shift Management (regular shift and scheduled shifts)
+- Leave Management
+- HR Reports
+
+FINANCE
+- Dashboard
+- Sales Management
+- Expense Management
+- Payment Management
+- Profit & Loss
+- Financial Reports
+
+BACKEND / SECURITY NOTES
+- Customer order history is limited to orders created by that customer.
+- Customer menu access is read-only.
+- HR routes for employee records, attendance, leave and scheduled shifts require
+  HR or Admin access.
+- Finance expense and payment actions require Finance or Admin access.
+- Order status changes through the general order route require HR or Admin;
+  Employee Portal order actions continue through employee-specific routes.
+
+TESTING PERFORMED ON THE SOURCE UPDATE
+- TypeScript project check passed.
+- ESLint on frontend/src passed.
+- Node.js syntax checks passed for backend JavaScript files.
+- A live PostgreSQL/API integration test was not possible in this environment.
+  Run the migration and test against your local database after applying the update.
+
+CUSTOMER ORDER NOTES
+- Customer checkout creates takeaway or delivery orders using available menu items.
+- Customers can track their own order statuses from Order Tracking.
+- The Finance user can mark unpaid orders as paid; this currently records Cash
+  unless an existing payment method is already present.
+- HR scheduled shifts appear in the Employee Portal's My Shifts section.
+
+SECURITY
+Your uploaded archive contained backend/.env. This update deliberately excludes
+that file. Keep your local .env private and never upload it publicly. If the
+credentials in it were exposed elsewhere, rotate the database password and JWT
+secret before deployment.

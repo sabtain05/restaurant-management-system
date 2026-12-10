@@ -1,0 +1,33 @@
+RESTAURANT MANAGEMENT SYSTEM — MODERN DESIGN UPDATE
+
+What changed
+- Refreshed the portal selection and login screens.
+- Added a consistent evergreen, ivory and copper visual theme.
+- Updated the shared portal sidebar, top bar, dashboard cards, module cards, forms and tables.
+- Added responsive layouts for smaller screens.
+- Preserved the existing React components, portal names, API calls, backend routes and database scripts.
+
+Before replacing your current project
+1. Keep a backup of your existing Restaurant-Management-System folder.
+2. Extract this ZIP. It contains the complete source project but intentionally excludes node_modules and backend/.env.
+3. Copy your existing backend/.env into the extracted backend folder so your local database password and JWT secret remain unchanged.
+   If you need a new environment file, copy backend/.env.example to backend/.env and fill in your PostgreSQL password and a private JWT_SECRET.
+4. Open two terminals.
+
+Backend:
+   cd backend
+   npm install
+   npm run dev
+
+Frontend (second terminal):
+   cd frontend
+   npm install
+   npm run dev
+
+5. Open http://localhost:5173
+
+Important
+- Do not share backend/.env. It contains private credentials.
+- Do not run database initialization or migrations just for this visual update.
+- The design update does not intentionally change database structure or business logic.
+- If you encounter a problem, restore your backup and share the exact terminal error.
